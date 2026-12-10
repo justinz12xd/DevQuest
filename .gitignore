@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+.vercel
+*.tsbuildinfo
+supabase/.temp
+supabase/.branches
+supabase/.db-password
