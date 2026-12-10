@@ -10,6 +10,22 @@ DevQuest does **not** reward commit counts or lines of code. It rewards improvin
 
 ---
 
+## Preview
+
+> Screenshots from the in-progress app running in **demo mode** (fictional sample data, clearly labeled in the UI).
+
+**Dashboard** — progression, real engineering overview per dimension, and "Not enough data" when evidence is missing.
+
+![DevQuest dashboard](docs/screenshots/dashboard.png)
+
+**Analysis report** — overall score, per-dimension confidence and evaluated/unavailable checks, findings with evidence, AI recommendations and personalized quests ([full-page capture](docs/screenshots/analysis-report-full.png)).
+
+![DevQuest analysis report](docs/screenshots/analysis-report.png)
+
+**Quests** — challenges generated from real findings, with difficulty, XP reward and status.
+
+![DevQuest quests](docs/screenshots/quests.png)
+
 ## What it answers
 
 1. What am I doing well as a developer?
@@ -125,7 +141,7 @@ pnpm functions:deploy      # deploy edge functions
 - [x] Product spec and shared contracts
 - [x] Database schema, RLS policies and RPC functions
 - [x] Frontend foundation and design system
-- [ ] Analysis engine and Edge Functions
+- [x] Analysis engine and Edge Functions
 - [ ] Feature pages (dashboard, repositories, reports, quests, skills, history, settings)
 - [ ] Deployment (Vercel + Supabase)
 - [ ] Automated tests
