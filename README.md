@@ -1,160 +1,162 @@
 # DevQuest
 
-> Don't just write code. Understand it. Improve it. Level up.
+> No solo escribas código. Entiéndelo. Mejóralo. Sube de nivel.
 
-DevQuest is an AI-powered developer growth platform. It analyzes real GitHub repositories, surfaces evidence-based engineering findings, and turns them into personalized learning paths and hands-on coding challenges (**Quests**) with an XP and progression system.
+DevQuest es una plataforma de crecimiento profesional para desarrolladores impulsada por IA. Analiza repositorios reales de GitHub, detecta hallazgos de ingeniería respaldados por evidencia y los convierte en rutas de aprendizaje personalizadas y desafíos prácticos de programación (**Quests**), con un sistema de XP y progresión.
 
-DevQuest does **not** reward commit counts or lines of code. It rewards improving the quality, maintainability, architecture, testing, documentation, and engineering practices of your projects.
+DevQuest **no** premia la cantidad de commits ni de líneas de código. Premia la mejora de la calidad, la mantenibilidad, la arquitectura, las pruebas, la documentación y las prácticas de ingeniería de tus proyectos.
 
-> **Status:** 🚧 Work in progress. The application is under active development; this README will be expanded with full setup, deployment, and test results as features land.
+> **Estado:** 🚧 En desarrollo. La aplicación está en construcción activa; este README se ampliará con instrucciones completas de instalación, despliegue y resultados de pruebas a medida que avancen las funcionalidades.
 
 ---
 
-## Preview
+## Vista previa
 
-> Screenshots from the in-progress app running in **demo mode** (fictional sample data, clearly labeled in the UI).
+> Capturas de la aplicación en desarrollo ejecutándose en **modo demo** (datos de ejemplo ficticios, claramente identificados en la interfaz).
 
-**Dashboard** — progression, real engineering overview per dimension, and "Not enough data" when evidence is missing.
+**Dashboard** — progresión, resumen de ingeniería por dimensión y el indicador "Not enough data" cuando falta evidencia.
 
-![DevQuest dashboard](docs/screenshots/dashboard.png)
+![Dashboard de DevQuest](docs/screenshots/dashboard.png)
 
-**Analysis report** — overall score, per-dimension confidence and evaluated/unavailable checks, findings with evidence, AI recommendations and personalized quests ([full-page capture](docs/screenshots/analysis-report-full.png)).
+**Reporte de análisis** — puntaje general, confianza por dimensión, verificaciones evaluadas y no disponibles, hallazgos con evidencia, recomendaciones de IA y quests personalizadas ([captura de página completa](docs/screenshots/analysis-report-full.png)).
 
-![DevQuest analysis report](docs/screenshots/analysis-report.png)
+![Reporte de análisis de DevQuest](docs/screenshots/analysis-report.png)
 
-**Quests** — challenges generated from real findings, with difficulty, XP reward and status.
+**Quests** — desafíos generados a partir de hallazgos reales, con dificultad, recompensa de XP y estado.
 
-![DevQuest quests](docs/screenshots/quests.png)
+![Quests de DevQuest](docs/screenshots/quests.png)
 
-## What it answers
+## Qué preguntas responde
 
-1. What am I doing well as a developer?
-2. What technical weaknesses should I improve?
-3. What concrete actions can I take to become better?
+1. ¿Qué estoy haciendo bien como desarrollador?
+2. ¿Qué debilidades técnicas debería mejorar?
+3. ¿Qué acciones concretas puedo tomar para ser mejor?
 
-## Core features
+## Funcionalidades principales
 
-- **Repository analysis** — fetches real repository data (metadata, file tree, relevant source files, README, commits) through the GitHub REST API.
-- **Deterministic static analysis** across six dimensions:
-  | Dimension | Default weight |
+- **Análisis de repositorios** — obtiene datos reales del repositorio (metadatos, árbol de archivos, archivos fuente relevantes, README, commits) mediante la API REST de GitHub.
+- **Análisis estático determinista** en seis dimensiones:
+  | Dimensión | Peso por defecto |
   |---|---|
-  | Code Quality | 25% |
-  | Architecture | 20% |
-  | Testing | 20% |
-  | Security Indicators | 15% |
-  | Documentation | 10% |
-  | Git Practices | 10% |
-- **AI interpretation** — an LLM (server-side only) explains *actual* findings, suggests improvements and learning topics. AI output is always labeled and distinguishable from static-analysis results.
-- **Transparent scoring** — every dimension reports score, confidence, evaluated checks, unavailable checks and an explanation. Missing evidence is shown as *Not enough data*, never as a failure.
-- **Quests** — challenges generated from real findings, with instructions, acceptance criteria, difficulty and XP rewards. Completion is labeled *Self-reported* unless actually verified.
-- **Progression** — XP, levels, achievements and an XP transaction history, all awarded server-side with idempotency guarantees.
-- **Skills profile & learning paths** — distinguishes detected technologies, observed practices, demonstrated skills and self-reported skills.
-- **History & comparison** — compare compatible analyses of the same repository to see resolved, new and remaining findings.
-- **Demo mode** — a clearly labeled mode with fictional sample data, usable without any credentials.
+  | Calidad de código | 25% |
+  | Arquitectura | 20% |
+  | Pruebas | 20% |
+  | Indicadores de seguridad | 15% |
+  | Documentación | 10% |
+  | Prácticas de Git | 10% |
+- **Interpretación con IA** — un LLM (solo del lado del servidor) explica los hallazgos *reales* y sugiere mejoras y temas de estudio. El resultado de la IA siempre está identificado y se distingue de los resultados del análisis estático.
+- **Puntaje transparente** — cada dimensión informa puntaje, confianza, verificaciones evaluadas, verificaciones no disponibles y una explicación. La falta de evidencia se muestra como *Not enough data*, nunca como un fallo.
+- **Quests** — desafíos generados a partir de hallazgos reales, con instrucciones, criterios de aceptación, dificultad y recompensas de XP. Una quest completada se marca como *autodeclarada* (*Self-reported*) salvo que se verifique realmente.
+- **Progresión** — XP, niveles, logros e historial de transacciones de XP, otorgados siempre del lado del servidor con garantías de idempotencia.
+- **Perfil de habilidades y rutas de aprendizaje** — distingue tecnologías detectadas, prácticas observadas, habilidades demostradas y habilidades autodeclaradas.
+- **Historial y comparación** — compara análisis compatibles del mismo repositorio para ver hallazgos resueltos, nuevos y pendientes.
+- **Modo demo** — un modo claramente identificado, con datos de ejemplo ficticios, que funciona sin ninguna credencial.
 
-## Product principles
+## Principios del producto
 
-- Real data over fake metrics.
-- Evidence-based analysis over unsupported AI opinions.
-- Actionable recommendations over generic advice.
-- Developer growth over meaningless gamification.
-- Transparent scoring over arbitrary ratings.
-- Privacy and security by default.
+- Datos reales por encima de métricas inventadas.
+- Análisis basado en evidencia por encima de opiniones de IA sin respaldo.
+- Recomendaciones accionables por encima de consejos genéricos.
+- Crecimiento del desarrollador por encima de la gamificación vacía.
+- Puntajes transparentes por encima de calificaciones arbitrarias.
+- Privacidad y seguridad por defecto.
 
-The score evaluates the analyzed **repository**, not the worth or overall competence of its author.
+El puntaje evalúa el **repositorio** analizado, no el valor ni la competencia general de su autor.
 
-## Tech stack
+## Stack tecnológico
 
 **Frontend:** React · TypeScript · Vite · Tailwind CSS · shadcn/ui · React Router · TanStack Query · Zustand · React Hook Form · Zod · Lucide
 
-**Backend:** Supabase (PostgreSQL, Auth, Row Level Security, Edge Functions on Deno)
+**Backend:** Supabase (PostgreSQL, Auth, Row Level Security, Edge Functions sobre Deno)
 
-**Integrations:** GitHub REST API · GitHub OAuth · LLM provider (Anthropic or OpenAI, server-side)
+**Integraciones:** API REST de GitHub · GitHub OAuth · Proveedor de LLM (Anthropic u OpenAI, del lado del servidor)
 
-**Deployment:** Vercel (frontend) · Supabase (backend)
+**Despliegue:** Vercel (frontend) · Supabase (backend)
 
-## Architecture overview
+## Arquitectura
 
 ```
 src/
-  app/          # providers, router, layouts, route guards
-  features/     # feature-first modules (auth, dashboard, repositories,
+  app/          # providers, router, layouts, guards de rutas
+  features/     # módulos por funcionalidad (auth, dashboard, repositories,
                 # analysis, quests, skills, achievements, history, ...)
-  shared/       # ui (design system), lib (clients/utils), domain types, demo fixtures
+  shared/       # ui (design system), lib (clientes/utilidades), tipos de dominio, datos demo
 supabase/
-  migrations/   # schema, RLS policies, RPC functions, seed config
+  migrations/   # esquema, políticas RLS, funciones RPC, datos de configuración
   functions/
-    _shared/    # framework-free analysis engine, GitHub client, scoring, LLM, quests
+    _shared/    # motor de análisis sin dependencias de framework, cliente de GitHub, scoring, LLM, quests
     analyze-repository/
     github-proxy/
-docs/           # spec, contracts, database and analysis-engine docs
+docs/           # especificación, contratos y documentación de base de datos y del motor de análisis
 ```
 
-### Analysis pipeline
+### Pipeline de análisis
 
 ```
-metadata → file tree → relevant file selection → static analysis → evidence extraction
-        → AI interpretation → scoring → recommendations → quest generation → persistence
+metadatos → árbol de archivos → selección de archivos relevantes → análisis estático → extracción de evidencia
+        → interpretación con IA → scoring → recomendaciones → generación de quests → persistencia
 ```
 
-Deterministic rules produce measurable findings (with file paths and line ranges); the LLM only interprets the evidence it is given. Secrets detected in source files are redacted immediately and never stored, logged or sent to the LLM.
+Las reglas deterministas producen hallazgos medibles (con rutas de archivo y rangos de líneas); el LLM solo interpreta la evidencia que recibe. Los secretos detectados en archivos fuente se ocultan de inmediato y nunca se almacenan, registran ni envían al LLM.
 
-### Security model
+### Modelo de seguridad
 
-- Row Level Security on every user-owned table.
-- XP awards, quest completion and achievement unlocking happen only in `SECURITY DEFINER` database functions with idempotency keys — clients cannot award themselves XP.
-- GitHub tokens, LLM keys and the Supabase service-role key are only used server-side.
+- Row Level Security en todas las tablas con datos de usuario.
+- La asignación de XP, la finalización de quests y el desbloqueo de logros ocurren únicamente en funciones de base de datos `SECURITY DEFINER` con claves de idempotencia: los clientes no pueden asignarse XP a sí mismos.
+- Los tokens de GitHub, las claves del LLM y la service-role key de Supabase solo se usan del lado del servidor.
 
-## Getting started
+## Primeros pasos
 
-> Full instructions will be finalized as the implementation completes.
+> Las instrucciones completas se finalizarán cuando termine la implementación.
 
 ```bash
 pnpm install
-cp .env.example .env.local   # fill in VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+cp .env.example .env.local   # completa VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY
 pnpm dev
 ```
 
-Without Supabase credentials the app still runs and offers the labeled **demo mode**.
+Sin credenciales de Supabase la aplicación igual funciona y ofrece el **modo demo** identificado como tal.
 
-### Environment variables
+### Variables de entorno
 
-| Variable | Where | Required for |
+| Variable | Dónde | Necesaria para |
 |---|---|---|
-| `VITE_SUPABASE_URL` | frontend | auth & data (mandatory outside demo mode) |
-| `VITE_SUPABASE_ANON_KEY` | frontend | auth & data (mandatory outside demo mode) |
-| `GITHUB_TOKEN` | Edge Functions secret | higher GitHub API rate limits (optional) |
-| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | Supabase Auth provider | GitHub OAuth login (optional) |
-| `LLM_PROVIDER` / `LLM_API_KEY` / `LLM_MODEL` | Edge Functions secret | AI interpretation (optional; analysis still completes without it) |
+| `VITE_SUPABASE_URL` | frontend | autenticación y datos (obligatoria fuera del modo demo) |
+| `VITE_SUPABASE_ANON_KEY` | frontend | autenticación y datos (obligatoria fuera del modo demo) |
+| `GITHUB_TOKEN` | secret de Edge Functions | límites más altos de la API de GitHub (opcional) |
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | proveedor de Supabase Auth | inicio de sesión con GitHub OAuth (opcional) |
+| `LLM_PROVIDER` / `LLM_API_KEY` / `LLM_MODEL` | secret de Edge Functions | interpretación con IA (opcional; el análisis se completa igual sin ella) |
 
 ### Supabase
 
 ```bash
 pnpm exec supabase login
-pnpm db:link --project-ref <your-project-ref>
-pnpm db:push               # apply migrations
-pnpm functions:deploy      # deploy edge functions
+pnpm db:link --project-ref <tu-project-ref>
+pnpm db:push               # aplica las migraciones
+pnpm functions:deploy      # despliega las edge functions
 ```
 
-## Documentation
+## Documentación
 
-| Document | What it covers |
+| Documento | Contenido |
 |---|---|
-| [Product spec](docs/SPEC.md) | Full product vision, principles, features, scoring, quest system and acceptance criteria |
-| [Shared contracts](docs/CONTRACTS.md) | Binding technical decisions: layout, DB enums, RPCs, edge-function APIs, error envelope, design tokens |
-| [Database](docs/DATABASE.md) | Schema, RLS matrix, RPC signatures and return shapes |
-| [Analysis engine](docs/ANALYSIS_ENGINE.md) | Pipeline, rule catalog, scoring formula, LLM contract |
+| [Especificación del producto](docs/SPEC.md) | Visión del producto, principios, funcionalidades, scoring, sistema de quests y criterios de aceptación |
+| [Contratos compartidos](docs/CONTRACTS.md) | Decisiones técnicas vinculantes: estructura, enums de la base de datos, RPCs, APIs de las edge functions, formato de errores, tokens de diseño |
+| [Base de datos](docs/DATABASE.md) | Esquema, matriz de RLS, firmas de RPC y formatos de respuesta |
+| [Motor de análisis](docs/ANALYSIS_ENGINE.md) | Pipeline, catálogo de reglas, fórmula de scoring, contrato con el LLM |
 
-## Roadmap
+> Los documentos técnicos de `docs/` están en inglés.
 
-- [x] Product spec and shared contracts
-- [x] Database schema, RLS policies and RPC functions
-- [x] Frontend foundation and design system
-- [x] Analysis engine and Edge Functions
-- [ ] Feature pages (dashboard, repositories, reports, quests, skills, history, settings)
-- [ ] Deployment (Vercel + Supabase)
-- [ ] Automated tests
+## Hoja de ruta
 
-## License
+- [x] Especificación del producto y contratos compartidos
+- [x] Esquema de base de datos, políticas RLS y funciones RPC
+- [x] Base del frontend y design system
+- [x] Motor de análisis y Edge Functions
+- [ ] Páginas de funcionalidades (dashboard, repositorios, reportes, quests, habilidades, historial, configuración)
+- [ ] Despliegue (Vercel + Supabase)
+- [ ] Pruebas automatizadas
 
-To be defined.
+## Licencia
+
+Por definir.
