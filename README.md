@@ -136,6 +136,15 @@ pnpm db:push               # apply migrations
 pnpm functions:deploy      # deploy edge functions
 ```
 
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [Product spec](docs/SPEC.md) | Full product vision, principles, features, scoring, quest system and acceptance criteria |
+| [Shared contracts](docs/CONTRACTS.md) | Binding technical decisions: layout, DB enums, RPCs, edge-function APIs, error envelope, design tokens |
+| [Database](docs/DATABASE.md) | Schema, RLS matrix, RPC signatures and return shapes |
+| [Analysis engine](docs/ANALYSIS_ENGINE.md) | Pipeline, rule catalog, scoring formula, LLM contract |
+
 ## Roadmap
 
 - [x] Product spec and shared contracts
